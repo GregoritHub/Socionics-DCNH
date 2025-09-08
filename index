@@ -1,0 +1,793 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Socionics DCNH Model — Quadras, Types & Subtypes</title>
+  <meta name="description" content="A modern, searchable, single-page reference for the Socionics DCNH Model, organized by quadra with collapsible subtype details and a key to +/- function modes." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1220;
+      --panel: #151a2c;
+      --panel-2: #191f33;
+      --text: #e7ebff;
+      --muted: #a9b4d0;
+      --border: #263052;
+      --accent: #5aa0ff;
+      --accent-2: #6ad3ff;
+      --ok: #4ade80;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --transition: .2s ease;
+      --focus: 0 0 0 3px rgba(90,160,255,.35);
+    }
+
+    *{ box-sizing: border-box }
+    html, body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, Roboto, system-ui, -apple-system, Segoe UI, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1400px 800px at 65% -100px, #1a2038 0%, var(--bg) 50%);
+      line-height:1.6;
+    }
+
+    /* Layout */
+    .layout{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      min-height:100vh;
+    }
+    nav{
+      position: sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+      background: linear-gradient(180deg, #12172a, #0e1223 40%, #0f1220 100%);
+      border-right:1px solid var(--border);
+      padding:24px 18px;
+    }
+    nav .brand{
+      display:flex; align-items:center; gap:10px;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 25px rgba(90,160,255,.35), inset 0 0 20px rgba(255,255,255,.2);
+    }
+    h1{
+      font-size: clamp(22px, 2.2vw, 28px);
+      margin:0;
+      letter-spacing:.3px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:.92rem;
+      margin:6px 0 14px 0;
+    }
+
+    .search{
+      position:sticky; top:0; z-index:2;
+      padding:10px 0 14px 0; background: linear-gradient(180deg, #12172a 60%, transparent);
+    }
+    .search input{
+      width:100%;
+      padding:12px 14px;
+      border-radius: 12px;
+      border:1px solid var(--border);
+      outline:none;
+      background: #0e1429;
+      color:var(--text);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .search input:focus{ box-shadow: var(--focus); border-color: var(--accent) }
+    .search .meta{
+      display:flex; justify-content:space-between; margin-top:8px; font-size:.86rem; color:var(--muted)
+    }
+    .nav-section{
+      margin-top:18px;
+    }
+    .nav-section h3{
+      margin:12px 0 10px 6px; font-size:.95rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.08em;
+    }
+    .nav-links a{
+      display:block; padding:8px 10px; margin:2px 0;
+      border-radius:10px; color:var(--text); text-decoration:none;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .nav-links a:hover{ background:#141a30; color:#eaf2ff; transform: translateX(2px) }
+    .nav-links .sub{
+      margin-left:8px; border-left:2px solid var(--border); padding-left:8px
+    }
+
+    /* Main */
+    main{
+      padding:28px clamp(16px, 3vw, 40px);
+    }
+    .notice{
+      background: linear-gradient(180deg, rgba(90,160,255,.08), rgba(106,211,255,.06));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:14px 16px;
+      margin-bottom:16px;
+      font-size:.92rem;
+      color:var(--muted);
+    }
+
+    section{
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px clamp(14px,2.2vw,22px);
+      margin-bottom:18px;
+      box-shadow: var(--shadow);
+    }
+    section header{
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      border-bottom:1px dashed var(--border); padding-bottom:8px; margin-bottom:12px;
+    }
+    section h2{
+      margin:0; font-size: clamp(18px, 2vw, 22px); letter-spacing:.2px
+    }
+    .section-meta{ color:var(--muted); font-size:.9rem }
+
+    /* Type cards */
+    .types{
+      display:grid; gap:14px;
+      grid-template-columns: repeat( auto-fit, minmax(320px, 1fr) );
+    }
+    .type-card{
+      border:1px solid var(--border); border-radius:var(--radius);
+      background: #131935;
+      padding:14px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .type-card:hover{ transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,.45); border-color:#33406b }
+    .type-head{
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .type-title{
+      font-size:1.05rem; font-weight:700; letter-spacing:.3px;
+    }
+    .tag{
+      font-size:.78rem; color:#bcd2ff; padding:4px 8px; border:1px solid var(--border); border-radius:999px;
+      background: linear-gradient(180deg, #0c1230, #0b122a);
+    }
+    .type-desc{ color:var(--muted); font-size:.95rem }
+
+    /* Accordions using details/summary */
+    details{
+      border:1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #101634;
+      margin-top:10px;
+      overflow:hidden;
+    }
+    summary{
+      list-style:none; cursor:pointer;
+      padding:12px 14px;
+      display:flex; align-items:center; gap:10px;
+      font-weight:600;
+      background: linear-gradient(180deg, #12183a, #0f1633);
+      position:relative;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{ display:none }
+    .chip{
+      font-size:.78rem; padding:3px 8px; border-radius:999px; border:1px solid var(--border); color:#d7e3ff;
+      background: #0a102a;
+    }
+    details[open] summary{ border-bottom:1px solid var(--border) }
+    .panel{
+      padding:14px;
+      color:#cfd8ff;
+      background: #0e1430;
+    }
+    .panel p{ margin: 0 0 10px 0 }
+    .panel ul{ margin: 8px 0 10px 20px }
+
+    /* Inline tooltip helpers */
+    abbr.ie{
+      text-decoration: none;
+      border-bottom:1px dotted #6aa4ff66;
+      cursor:help;
+      padding:0 2px; border-radius:4px;
+      transition: background var(--transition);
+    }
+    abbr.ie:hover{ background:#1b2447 }
+
+    /* Highlight for search */
+    mark{
+      background: rgba(90,160,255,.25);
+      color: #fff;
+      padding: 0 .15em;
+      border-radius:4px;
+    }
+    .hidden{ display:none !important }
+
+    /* Back to top */
+    #toTop{
+      position: fixed; right:18px; bottom:18px; z-index:5;
+      border:none; border-radius:999px;
+      padding:12px 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:#041126; font-weight:700;
+      box-shadow: 0 14px 35px rgba(90,160,255,.45);
+      cursor:pointer;
+      opacity:0; transform: translateY(8px); pointer-events:none;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    #toTop.show{ opacity:1; pointer-events:auto; transform: translateY(0) }
+
+    /* Small screens */
+    .nav-toggle{
+      display:none;
+      position:fixed; top:14px; left:14px; z-index:6;
+      background:#101633; color:#cfe0ff; border:1px solid var(--border);
+      padding:8px 12px; border-radius:10px; box-shadow: var(--shadow);
+    }
+    @media (max-width: 980px){
+      .layout{ grid-template-columns: 1fr }
+      nav{ position: fixed; inset:0 40% 0 0; transform: translateX(-100%); transition: transform .25s ease }
+      nav.open{ transform: translateX(0) }
+      main{ padding-top:64px }
+      .nav-toggle{ display:block }
+    }
+    @media (max-width: 520px){
+      nav{ inset:0 25% 0 0 }
+      .types{ grid-template-columns: 1fr }
+    }
+
+    /* Small helper lists */
+    .bullets{ margin: 8px 0 10px 20px }
+  </style>
+</head>
+<body>
+  <button class="nav-toggle" aria-controls="sidebar" aria-expanded="false" id="navToggle">☰ Menu</button>
+  <div class="layout">
+    <!-- Sidebar / Fixed Navigation -->
+    <nav id="sidebar" aria-label="Primary">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Socionics DCNH</h1>
+          <div class="subtitle">Quadras, Types & Subtypes</div>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="search" type="search" placeholder="Search by keyword (e.g., ILE, Dominant, Ne, Fi, Beta) …" aria-label="Filter content" />
+        <div class="meta">
+          <span id="resultCount">Showing all</span>
+          <a href="#" id="clearSearch" style="color:var(--accent); text-decoration:none">Clear</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <h3>Sections</h3>
+        <div class="nav-links">
+          <a href="#intro">Introduction &amp; Terminology</a>
+          <a href="#quadras">Quadras Overview</a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <h3>Alpha Quadra</h3>
+        <div class="nav-links">
+          <a href="#alpha">Alpha Quadra Subtypes</a>
+          <div class="sub nav-links">
+            <a href="#ile">ILE</a>
+            <a href="#lii">LII</a>
+            <a href="#ese">ESE</a>
+            <a href="#sei">SEI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <h3>Beta Quadra</h3>
+        <div class="nav-links">
+          <a href="#beta">Beta Quadra Subtypes</a>
+          <div class="sub nav-links">
+            <a href="#sle">SLE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <h3>Keys &amp; Modes</h3>
+        <div class="nav-links">
+          <a href="#key">Key – Functions in +/- Modes</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="content">
+      <p class="notice">Tip: Hover (or tap) any function abbreviation like <abbr class="ie" title="Extraverted Intuition">Ne</abbr>, <abbr class="ie" title="Introverted Logic">Ti</abbr>, etc., to see a quick tooltip. Use the search to filter subtypes and types across the whole page.</p>
+
+      <!-- Introduction & Terminology -->
+      <section id="intro" class="searchable">
+        <header>
+          <h2>Introduction &amp; Terminology</h2>
+          <div class="section-meta">Model A • DCNH • TIMs</div>
+        </header>
+        <div class="type-desc">
+          <p><strong>Socionics DCNH Model: Subtypes by Quadra</strong></p>
+
+          <p><em>Introduction &amp; Terminology:</em> In Socionics, each of the 16 personality types (or sociotypes, often called TIMs – “types of informational metabolism”) can manifest in one of four DCNH subtypes proposed by Viktor Gulenko  . DCNH stands for Dominant (D), Creative (C), Normalizing (N), and Harmonizing (H) subtypes – four variations that “capture individual differences within each sociotype” . These subtypes reflect which function of the type’s information metabolism model (Model A) is accentuated or “actualized” in behavior . In other words: the Dominant subtype accentuates the base (leading) function (the 1st function) – amplifying the type’s primary strength; the Creative subtype accentuates the creative function (2nd function); the Normalizing subtype accentuates the role function (3rd function, often associated with rules/norms); and the Harmonizing subtype accentuates the vulnerable function (4th function, also called the PoLR or “point of least resistance”) . By emphasizing different functional “strategies,” DCNH subtypes add nuance to how a given type thinks, behaves, and interacts with others.</p>
+        </div>
+      </section>
+
+      <!-- Quadras Overview -->
+      <section id="quadras" class="searchable">
+        <header>
+          <h2>Quadras Overview</h2>
+          <div class="section-meta">Alpha • Beta • Gamma • Delta</div>
+        </header>
+
+        <article class="type-card searchable" id="alpha">
+          <div class="type-head">
+            <div class="type-title">Alpha Quadra (Ne, Si, Fe, Ti valued)</div>
+            <span class="tag">Alpha</span>
+          </div>
+          <div class="type-desc">
+            <p>Alpha Quadra (Ne, Si, Fe, Ti valued): Alpha types are imaginative, inquisitive, and socially optimistic. They enjoy theoretical ideas as intellectual play and prefer a friendly, upbeat group atmosphere. They value free exchange of ideas and positive emotions in a comfortable setting, often discussing imaginative concepts “as a source of intellectual stimulation and fun” rather than for strict practicality . Alpha groups thrive on merry interactions – joking, sharing interesting insights, and creating a pleasant sensory environment  . In Alpha quadra, extraverted intuition (Ne) and introverted sensing (Si) are strongly valued (fostering curiosity and enjoyment of life’s comforts), along with extraverted ethics (Fe) and introverted logic (Ti) (encouraging warm social harmony and logical consistency)  . (The four Alpha types are ILE, LII, ESE, and SEI.)</p>
+          </div>
+        </article>
+
+        <article class="type-card searchable" id="beta">
+          <div class="type-head">
+            <div class="type-title">Beta Quadra (Ni, Se, Fe, Ti valued)</div>
+            <span class="tag">Beta</span>
+          </div>
+          <div class="type-desc">
+            <p>Beta Quadra (Ni, Se, Fe, Ti valued): Beta types are passionate, collectivistic, and often dramatic or hierarchical in their outlook. They favor clear structure, strong leadership and group unity around ideals. Power dynamics and emotional impact are salient: Betas prefer situations “where the power structure and hierarchy is clearly defined” and are energized by competitive or group endeavors that build a shared emotional atmosphere  . They value extraverted sensation (Se) and introverted intuition (Ni) (giving Beta a focus on present action and future vision), along with Fe and Ti (for intense group cohesion and ideology guided by logical principles)  . Beta quadra environments tend to be lively, “merry,” and decisive – think of enthusiastic rallies or spirited debates where everyone participates in generating collective excitement  . (Beta types: SLE, IEI, EIE, LSI.)</p>
+          </div>
+        </article>
+
+        <article class="type-card searchable" id="gamma">
+          <div class="type-head">
+            <div class="type-title">Gamma Quadra (Se, Ni, Te, Fi valued)</div>
+            <span class="tag">Gamma</span>
+          </div>
+          <div class="type-desc">
+            <p>Gamma Quadra (Se, Ni, Te, Fi valued): Gamma types are pragmatic, results-oriented realists. They emphasize personal responsibility, concrete achievements, and loyalty. Gammas value extroverted logic (Te) and introverted feeling (Fi) – meaning they focus on efficient, productive action and steadfast personal ethics – together with Se and Ni for decisiveness and foresight  . They take a long-range view of success (“a longer-term view regarding efficiency and profitability”), often willing to sacrifice short-term comfort for future gains or principles . Gamma communication tends to be “serious” and to the point; they prefer factual, no-nonsense discussions and direct resolution of conflicts, rather than maintaining a cheery mood at all costs  . Trust and accountability are key: Gamma types “place high value on personal loyalty” and take a hard line on breaches of trust, even to the point of seeking justice or revenge on wrongdoers . (Gamma types: SEE, ILI, LIE, ESI.)</p>
+          </div>
+        </article>
+
+        <article class="type-card searchable" id="delta">
+          <div class="type-head">
+            <div class="type-title">Delta Quadra (Ne, Si, Te, Fi valued)</div>
+            <span class="tag">Delta</span>
+          </div>
+          <div class="type-desc">
+            <p>Delta Quadra (Ne, Si, Te, Fi valued): Delta types are cooperative, sincere, and growth-oriented. They value introverted feeling (Fi) and extraverted logic (Te) (emphasizing sincerity in relationships and practical productivity) along with Ne and Si (encouraging open-minded exploration and a comfortable, down-to-earth lifestyle)  . Deltas favor peaceful productivity – they “make a point of talking about the rationale behind their actions” and focus on doing useful work in a balanced, low-pressure way . They prefer a calm, friendly atmosphere without hypercompetitive or overly formal constraints. In groups, Deltas often engage in shared projects or leisure where everyone can pursue their own interests while enjoying each other’s company in a low-key way  . Personal improvement and new opportunities are frequent Delta themes: they “talk about new beginnings, opportunities for personal growth, and plans for the future,” all delivered in an undramatic, matter-of-fact manner  . (Delta types: LSE, EII, IEE, SLI.)</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Alpha Quadra Subtypes -->
+      <section id="alpha-subtypes" class="searchable">
+        <header>
+          <h2>Alpha Quadra Subtypes</h2>
+          <div class="section-meta">ILE • LII • ESE • SEI</div>
+        </header>
+
+        <!-- ILE -->
+        <article class="type-card searchable" id="ile">
+          <div class="type-head">
+            <div class="type-title">ILE – Intuitive Logical Extravert (ENTp, “Inventor/Entrepreneur”) – Ne-Ti type</div>
+            <span class="tag">Alpha • ILE</span>
+          </div>
+          <div class="type-desc">
+            <p>ILE – Intuitive Logical Extravert (ENTp, “Inventor/Entrepreneur”) – Ne-Ti type</p>
+
+            <details id="ile-d">
+              <summary><span class="chip">D</span> Dominant ILE (D ILE)</summary>
+              <div class="panel">
+                <p>The Dominant subtype of ILE is dynamic, commanding, and idea-driven. In this subtype, the ILE’s base function Ne (intuition of possibilities) works “at full steam” – multiply the usual Ne by three! . A D ILE is a visionary leader of ideas: they constantly chase innovative prospects and push those ideas into action. Unlike a typical ILE who might lose interest quickly, the Dominant ILE perseveres longer on select promising ventures  . They often take charge in group settings to ensure their innovative plans are implemented (partly because they hate being ordered around by less competent people). This subtype can feel compelled to lead “so that no idiot can order me around” . D ILEs are competitive and energetic, readily rallying others around projects – they surround themselves with people during vigorous activities and try to coordinate efforts toward a goal  . Their Ne–Ti creativity is directed toward tangible outcomes: they love exploring new ideas and immediately finding practical uses for them . Interpersonally, a Dominant ILE may be outspoken and frank (typical of D subtypes: “pulls attention to himself and gives orders,” often bluntly ). They supply confident energy to the team, instill cohesion, and prefer motivating with rewards or enthusiasm rather than punishment  . In short, the D ILE is the “innovative project leader” archetype – inventive, assertive, and unafraid to take initiative and risk in pursuit of big ideas  .</p>
+              </div>
+            </details>
+
+            <details id="ile-c">
+              <summary><span class="chip">C</span> Creative ILE (C ILE)</summary>
+              <div class="panel">
+                <p>The Creative subtype of ILE is the most unorthodox and flexible version of this type. Here the normally dominant Ne base is tempered by accentuating the Ti creative function, producing an ILE that may appear “watered down” or unlike the stereotype of an ENTP . The ILE’s traits are often blended with its mirror type (LII, INTj) – it’s as if the 1st and 2nd functions swap roles . A C ILE still generates many ideas, but is less scattered – they reorganize and refine concepts more like an analyst. They might focus on theoretical novelty with structure, developing ideas not just for fun but for practical application  . This subtype is highly independent (“opponent of strict discipline… strives for maximum independence” ), resisting schedules or norms that constrain creativity. They introduce an element of novelty into any work and readily immerse in their inner world of thought . Others may find Creative ILEs eccentric: they can abruptly change course under new conditions or suddenly adopt a new perspective if it seems interesting (reflecting the “mobile-flexible” nature of Ne/Se-accented subtypes) . Interpersonally, they are less concerned with leading and more with exploring – they may even seem introverted at times . While a normal ILE is quite sociable, a C ILE often oscillates between engaging others with exciting ideas and withdrawing to chase intellectual curiosities. They typically ignore routine rules or social expectations (creative subtypes tend to be indifferent or negative toward standard norms ), which can make their behavior unpredictable. Overall, the Creative ILE is an idea “reorganizer” – innovative and experimental, but harder to pin down, bringing a paradoxical mix of intellectual recklessness and detachment from conventions.</p>
+              </div>
+            </details>
+
+            <details id="ile-n">
+              <summary><span class="chip">N</span> Normalizing ILE (N ILE)</summary>
+              <div class="panel">
+                <p>The Normalizing subtype of an ILE is more methodical, reserved, and “orderly” than one might expect from an ENTP. This subtype actualizes the role function (3rd position), which for ILE usually involves structures and protocols (e.g. adherence to certain logical or social rules that don’t come naturally). As a result, the N ILE tries to impose order and stability in their environment – a stark contrast to the typically chaotic, brainstorm-loving ILE. They may begin tasks by establishing some structure, setting boundaries or schedules (even if their Ne keeps suggesting tangents) . Normalizing ILEs “order everything within their sphere”  – for instance, they might categorize their projects, keep workspaces organized, or create step-by-step plans to ensure their ideas are executable. This subtype is more patient with routine: they can polish and finish tasks that more scattered ILEs would abandon, since finishing what’s started gives them comfort . However, as a “balanced, thick-skinned” subtype , the N ILE lacks some of the spark and charisma of the Dominant or Creative ILE. They come off as the most “dull or inexpressive” ILE variant  – often quiet, analytical, and content to work behind the scenes rather than constantly spouting ideas. They prefer to be second-in-command rather than lead , making them good support for a more vision-driven partner. That said, N ILEs are usually kind and accommodating in nature (despite possibly appearing stern or serious on the outside) . They focus on reliability: following through on commitments, analyzing details carefully, and avoiding the wild leaps that other ILEs might take. This subtype will also gently enforce rules or norms they believe in – often those related to their role function. For example, an N ILE might insist on proper meeting etiquette or data accuracy, even chiding others to “do things properly” (Normalizing subtypes tend to ask others to adhere to rules of their role function domain) . In sum, the Normalizing ILE is structured and steady – an ENTP who trades some creativity for conscientiousness, bringing consistency to the typically improvisational Alpha quadra.</p>
+              </div>
+            </details>
+
+            <details id="ile-h">
+              <summary><span class="chip">H</span> Harmonizing ILE (H ILE)</summary>
+              <div class="panel">
+                <p>The Harmonizing ILE is an unusually gentle, introspective ENTP, often focusing on personal harmony and well-being over constant ideation. This subtype accentuates the ILE’s weakest function (4th), which is Fi (introverted feeling) – meaning H ILEs pay more attention to interpersonal sentiments and their own inner emotional state (areas standard ILEs usually neglect). They become “suspiciously nice” for an ILE , striving to avoid conflict and make sure everyone is comfortable (Alpha’s Fe-Si ethos resonates here). An H ILE often suppresses their sharpness and debate-hunger, opting to be accommodating and conflict-averse. They may step back from group spotlight, acting more like a quiet advisor or a friendly tinkerer who helps others behind the scenes. Because Harmonizing subtypes are “sensitive, worrying, touchy, altruistic, self-sacrificing” , an H ILE might fret over whether their ideas upset anyone or go out of their way to help a friend (even using their weak Fi/Si, e.g. remembering to check in on people’s comfort or feelings). They can even tap into their vulnerable Fi as a “secondary creative function” in service of others  – for example, painstakingly mediating between quarreling teammates despite how unnatural that is for an ENTP. This subtype’s Ne still operates (they remain imaginative), but it’s dialed down and often channeled into personal, quiet projects (like solitary hobbies, creative arts, or theoretical musings) rather than bold group brainstorming. H ILEs also monitor their stress and health more – they dislike Socionics role strain and thus seek a “pleasant, low-pressure” atmosphere, aligning with Alpha’s easygoing side. In their best form, they become integrators of people and ideas, using a philosophical, inclusive approach. For instance, rather than arguing a point, a Harmonizing ILE might gently explore different viewpoints to find common ground, adapting to the person they’re with to maintain rapport  . They tend to prevent quarrels and misunderstandings around them (playing peace-maker in the group) . Overall, the H ILE is calm, reflective, and benevolent – an ENTP who softens their intellectual fervor with empathy and a touch of caution, seeking balance between novelty and stability.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- LII -->
+        <article class="type-card searchable" id="lii">
+          <div class="type-head">
+            <div class="type-title">LII – Logical Intuitive Introvert (INTj, “Analyst/Architect”) – Ti-Ne type</div>
+            <span class="tag">Alpha • LII</span>
+          </div>
+          <div class="type-desc">
+            <p>LII – Logical Intuitive Introvert (INTj, “Analyst/Architect”) – Ti-Ne type</p>
+
+            <details id="lii-d">
+              <summary><span class="chip">D</span> Dominant LII (D LII)</summary>
+              <div class="panel">
+                <p>The Dominant subtype of LII is intense, driven, and noticeably more extroverted than the usual INTj. This subtype super-charges the LII’s base Ti (introverted logic), making their analytical abilities highly assertive and outward-facing. A D LII is often “the most intelligent” person in the room (as Dominant logical types tend to be)  – or at least, they make sure everyone knows their expertise. They exhibit a confident decisiveness about their principles and models, and they seek to implement their logic in the world. For instance, a D LII might take charge of a project’s structure, enforce adherence to procedures, or boldly correct inaccuracies without hesitation. They feel a strong need to see things done right. In fact, this subtype “does not tolerate being commanded” by others  and will assert their own logical order instead. They often end up in leadership or highly responsible expert roles despite being an introvert, because they won’t trust incompetent leadership. Compared to a standard LII, the Dominant LII is more proactive socially (often surprisingly talkative and directive when focusing on work or a mission ). They can come across as strict and demanding: with close people they might be blunt or “harsh and demanding” in pursuit of excellence . Their emphasis on Ti logic and Te-esque execution (D subtypes strengthen “linear-energetic” judgment like Te/Fe ) means they check that everyone “knows their place and engages in concrete work” toward the goal  . Despite a somewhat severe demeanor, this subtype often has an underlying motive of personal improvement and competence – “strives for personal excellence” , constantly learning new techniques or technologies to refine their systems. They also take health and practical upkeep seriously (“monitors health as a prerequisite for performance” ), treating their body like an instrument for achieving their objectives. The Dominant LII typically perseveres to finish what they start, showing more follow-through than other LII variants (who might get lost in theory). In short, D LII is the “Improver” or “Commander” style INTj – highly principled, authoritative in their knowledge, and intent on turning their carefully crafted plans into reality with firm oversight.</p>
+              </div>
+            </details>
+
+            <details id="lii-c">
+              <summary><span class="chip">C</span> Creative LII (C LII)</summary>
+              <div class="panel">
+                <p>The Creative subtype of LII is imaginative, idea-oriented, and somewhat unpredictable, deviating from the stereotypical bookish INTj. This subtype accentuates the Ne creative function, giving the LII a stronger intuitive spark and flexibility. A C LII often “feels the promise” of new ideas and ventures  – they are more willing to experiment and consider untested possibilities than a typical skeptical LII. In fact, they can be reckless in intellectual search, eagerly pursuing novel theories or approaches even if unproven . Unlike the Dominant LII who needs thorough proof, the Creative LII enjoys exploration for its own sake. They are also notably better at presenting and promoting ideas to others . This subtype might take on roles that involve teaching, debating, or broadcasting insights to a wider audience, often in a more engaging or persuasive way than other LIIs (who can be too dry). The C LII develops concepts “not for the sake of theory, but for practical application”  – a hint of pragmatism from accentuated Ne (which seeks useful potential). They are often more charismatic and captivating when discussing their interests: they can immerse others in their visions and “knows how to captivate others with his idea” . Interpersonally, Creative LIIs show a pronounced independent streak: they dislike strict hierarchies or routines (“opponent of strict discipline… strives for maximum independence” ). They introduce “an element of novelty” into their work or environment whenever possible . This can make them seem erratic – one moment following a plan, next moment abandoning it if a newer idea seems more intriguing (they “can dramatically change his mind under changed conditions” ). They tend to be more easygoing about everyday matters too (“yielding in matters of everyday life” ; may neglect rigid schedules or personal health maintenance while absorbed in thought). Overall, the Creative LII is more of a visionary inventor – an INTj who balances logic with curiosity, willing to bend the rules of their own systems to accommodate exciting new insights. They come across as less formal and more experimental, living somewhat “outside the box” of the typical Analyst.</p>
+              </div>
+            </details>
+
+            <details id="lii-n">
+              <summary><span class="chip">N</span> Normalizing LII (N LII)</summary>
+              <div class="panel">
+                <p>The Normalizing subtype of LII is steady, systematic, and quietly supportive. This variant highlights the LII’s role function, which often relates to applying standard procedures or societal norms (likely Fe or some structured routine for an LII). As a result, N LII appears more conventional and accommodating. They have “good analytical thinking” in the sense of carefully covering all bases – they excel at clarifying complexity in simple terms . Many Normalizing LIIs become patient explainers or organizers: they “tend to generalize facts based on rigorous models… presenting the complex simply and intelligibly” . Rather than pushing a personal agenda, they often adopt established methods and ensure things run smoothly. They come off as kind and accommodating by nature, even if outwardly a bit stern or impassive . This subtype rarely loses their temper – they are even-keeled and tolerant, willing to step back and let others take the spotlight (a classic Normalizing trait is to “see how you will show yourself” rather than assert themselves first  ). N LIIs often make good family men/women or reliable coworkers: they lead a “measured lifestyle,” are stable in their affections, and take commitments seriously . Many devote ample time to loved ones or community tasks, in contrast to the more individualistic Dominant or Creative LII. They prefer clear but low-pressure environments and tend to follow rules and encourage others to do so – for example, a Normalizing LII might gently insist on following a schedule or logic protocol for consistency’s sake. They are diligent but not flashy. In a group, this subtype absolutely does not seek to compete for authority; indeed, they’re content to let a Dominant subtype lead and will simply do their part well (Normalizing subtypes are typically unambitious and “prefer to be second” in command ). Thick-skinned and not easily offended , they provide a stabilizing presence. Imagine a careful engineer who double-checks everything and maintains order quietly – that’s the N LII. In summary, the Normalizing LII is methodical, modest, and dependable – they bring thoroughness and balance to the INTj type, ensuring theoretical rigor is matched with practical order.</p>
+              </div>
+            </details>
+
+            <details id="lii-h">
+              <summary><span class="chip">H</span> Harmonizing LII (H LII)</summary>
+              <div class="panel">
+                <p>The Harmonizing LII is an unusually mellow, introspective INTj with a philosophical and humane touch. This subtype emphasizes the vulnerable function (Se for LII) – but since LIIs normally struggle with Se (physical action, force) and also weakly value Fe, the effect is that H LII often withdraws from intense external demands and focuses on inner equilibrium. They have a “special analytical imagination” and view life in a broad, contemplative way  – often very philosophical, spinning complex concepts in their mind. They might dabble in various fields of art or science (“a variety of interests” ) purely for the love of knowledge. Unlike a typical LII who might be strict about work, the H LII lacks stable work capacity – their energy comes in spurts, and they “easily tire from routine” if it offers no inspiration  . They need periodic emotional or experiential refreshment – new impressions, comforting hobbies, time to daydream – to regain balance . Harmonizing LIIs also exhibit atypical social behavior: they try to prevent quarrels and adapt to people around them , showing a gentle tact not usually associated with a stern Analyst. They often practice understatement and wry humor instead of sharp criticism (H subtypes “reject dramatism and emotional affect” , preferring a mild, easygoing tone). This LII will let others lead and only softly offer guidance if needed, acting almost like an intuitive mediator. They are also more health-conscious and comfort-seeking – paying attention to their body and stress levels (since strong Se environments exhaust them, they “do not fare well in high-pressure situations… and look for a more peaceful, welcoming environment” ). When supported by active, optimistic partners or colleagues, the H LII flourishes , contributing deep insights without needing personal credit. Overall, the Harmonizing LII is reflective, accommodating, and imaginative. They turn the INTj into a gentle sage – valuing inner peace, adapting to others’ needs, and using their formidable intellect in a quiet, supportive manner rather than a controlling one.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- ESE -->
+        <article class="type-card searchable" id="ese">
+          <div class="type-head">
+            <div class="type-title">ESE – Ethico-Sensory Extravert (ESFj, “Enthusiast/Caregiver”) – Fe-Si type</div>
+            <span class="tag">Alpha • ESE</span>
+          </div>
+          <div class="type-desc">
+            <p>ESE – Ethico-Sensory Extravert (ESFj, “Enthusiast/Caregiver”) – Fe-Si type</p>
+
+            <details id="ese-d">
+              <summary><span class="chip">D</span> Dominant ESE (D ESE)</summary>
+              <div class="panel">
+                <p>The Dominant ESE is charismatic, commanding, and socially energetic – essentially the ESFj turned up to 11. This subtype floods the environment with their base Fe (extraverted emotion), displaying emotions “from which the whole group is seriously wound up” . A D ESE is not just warm – they demand enthusiasm from others and often take charge of the mood. They thrive in leadership positions in communities, teams, or events, where they set the tone and rally everyone. For example, a Dominant ESE might be the one loudly organizing group activities, cheering people on, and scolding any “party poopers” (they explicitly ensure everyone participates in the collective emotional experience)  . Their Fe comes with force: if it’s someone’s birthday, everybody better celebrate! (As Borisova notes, if a Dominant subtype leaves a room, it feels like most of the people have left  – that’s how much presence they have.) Besides emotional leadership, D ESE also leverages their creative Si (comfort, practical care) in a proactive way. They are quick to take practical action to enforce harmony – for instance, physically arranging a comfortable space for the group, shooing away anything unpleasant, or energetically helping with chores so everyone can relax (and perhaps insisting others follow suit). This subtype exudes confidence and expects to be listened to: they “give orders” openly, often in a well-meaning but bossy manner . If they want the kitchen clean before a gathering, they’ll clap their hands and assign tasks with no hesitation. Interestingly, Dominant ESEs (being ethical, sensing extraverts) often become de facto leaders socially, even in professional settings, through sheer motivational drive – they inject morale and coordinate efforts. They typically don’t mind conflict if it’s in service of group well-being; for example, a D ESE will confront someone behaving rudely at a party to protect the positive atmosphere. However, they usually frame demands in a caring way (“I need everyone to help, so we can all enjoy!”) and can even fuel others with their confidence and vitality . People often feel they can “go a long way on [the D subtype’s] energy by joining their initiatives” . In sum, the Dominant ESE is the ultimate cheerleader-manager – leading with passion, organizing with gusto, and making sure the emotional and physical needs of the group are met (on their terms). They are that larger-than-life, hospitable yet commanding host who makes every gathering both fun and orderly.</p>
+              </div>
+            </details>
+
+            <details id="ese-c">
+              <summary><span class="chip">C</span> Creative ESE (C ESE)</summary>
+              <div class="panel">
+                <p>The Creative ESE is quirky, innovative, and less conventional than the typical ESFj, often displaying a surprising streak of independent thinking. This subtype heightens the ESE’s creative Si (comfort, sensation, practical know-how) or possibly the “irrational” side of the ESE, since Gulenko notes C subtypes emphasize Ne/Se in general . As a result, C ESEs might behave less traditionally “ESFj” – they can seem more introspective or inventive. For example, one might find a Creative ESE experimenting with unconventional recipes, artistic crafts, or new social activities rather than sticking to tried-and-true favorites. They infuse creativity into their caregiving: if an ordinary ESE throws a standard party, a C ESE might throw an eccentric themed event with novel games and surprises to keep things interesting. This subtype has a “least similar to the main type” vibe  – others may even mistype them as a different sociotype because they don’t fully match the ESFj stereotype. They often challenge or ignore social expectations (C subtypes are noted for not striving to abide by generally accepted standards ). For instance, a Creative ESE might question traditional etiquette (“Why must we do it this way if it’s not fun?”) and introduce a more spontaneous, out-of-the-box approach to socializing. They remain supportive and people-focused (Fe is still valued), but they bring in Ne-like openness – encouraging new experiences, humor, or perspectives in the group. Interpersonally, C ESEs can be less overbearing than D ESEs; they sometimes adopt a more easygoing, bohemian warmth. They might gather people for creative collaborations (like a casual jam session or a DIY project) rather than formal gatherings. That said, they still need to be engaged and interested – this subtype tends to ignore everything outside their interests, even people, either passively or actively . If bored with routine social duties (say, small talk or obligatory events), a Creative ESE could flake out or subvert it into something more personally stimulating. In group dynamics, they aren’t as insistent on structure; they’re fine with “chaotic fun” as long as it’s novel. They may also display an unusual independence for an ESFj, resembling an introvert or a more intellectual type at times (remember, C subtypes often mirror the opposite orientation , so an extravert like ESE might act somewhat introverted under C). In summary, the Creative ESE is playful, experimental, and independent-minded – an ESFj who spices up harmony with novelty, making caring for others an art form rather than a duty.</p>
+              </div>
+            </details>
+
+            <details id="ese-n">
+              <summary><span class="chip">N</span> Normalizing ESE (N ESE)</summary>
+              <div class="panel">
+                <p>The Normalizing ESE is orderly, responsible, and traditional, coming across as the most “conventional” ESFj. This subtype emphasizes the role function, likely the ESE’s logical weak spot (perhaps Ti structures or Te efficiency). As a result, N ESEs put extra effort into doing things the “proper” way – they pay attention to rules, schedules, and details that regular ESEs might gloss over. For instance, a Normalizing ESE host will ensure everything is prepared and in its place for a gathering: every dish according to recipe, all guests’ dietary needs noted, the schedule for the evening planned out, etc. They derive comfort from structure: “any activity [they begin] with establishing order, structure, designation of boundaries, methods and deadlines” . Reliability becomes a key trait – this ESFj will show up on time, follow through on promises meticulously, and expect others to respect the agreed-upon plan (e.g. “Please RSVP by this date and arrive by 7PM sharp”). N ESEs are also sticklers for etiquette and group norms, especially those tied to their role function. For example, punctuality might be a big deal (as it taps into Te-like scheduling): a Normalizing ESE could be adamant that guests do not arrive late . Or they may enforce certain polite customs (perhaps stemming from a sense of Ti order in social behavior). While a typical ESFj is forgiving and flexible with people, an N ESE shows a surprising firmness about such details – lateness, messiness, or rule-breaking truly bothers them, “perceived as troubling, like a pebble in the shoe” until it’s fixed . Personality-wise, this subtype is steady, dutiful, and less emotionally demonstrative than other ESEs (Normalizing types tend to seem “dull, inexpressive” compared to others ). They still care deeply about others’ welfare, but express it through practical organization and service more than flamboyant cheer. Think of a kindly yet strict head nurse or an excellent event coordinator – caring, but also insistent that things be done right. They also avoid the spotlight; N ESEs prefer to support from the background, letting more Dominant personalities shine. They often take pride in being the “dependable second-in-command” who quietly keeps the ship running (indeed, they have little interest in overt ambition or competition ). In relationships, they are loyal and prefer predictable routines to wild adventures. All told, the Normalizing ESE is conscientious, service-oriented, and methodical – the ESFj who brings calm order to the chaos of social life, ensuring everyone’s needs are met by the book.</p>
+              </div>
+            </details>
+
+            <details id="ese-h">
+              <summary><span class="chip">H</span> Harmonizing ESE (H ESE)</summary>
+              <div class="panel">
+                <p>The Harmonizing ESE is exceptionally gentle, empathetic, and peace-seeking – even more so than the already people-focused ESFj. With the vulnerable function (Ti logical analysis, or possibly Ni foresight) accentuated, this subtype shies away from the loud, leading role and concentrates on creating a comfortable, conflict-free atmosphere. H ESEs seem “suspiciously nice”, as if the negative traits of the type have been sanded off . They rarely (if ever) display the pushiness or bossiness that some ESFjs can show; instead they are soft, patient, and accommodating to a high degree. The Harmonizing ESE’s motto might be “the most important thing is the weather in the house”  – i.e. keeping the emotional climate warm and pleasant. They go out of their way to avoid arguments or disharmony. If tensions arise, the H ESE will play peacemaker: they’ll soothe hurt feelings, divert attention with a light joke or a kind word, and often sacrifice their own comfort to keep others happy  . In fact, this subtype exemplifies altruism; they are “always ready to help, to go for agreements and compromises, often thereby inconveniencing himself” . They may take on unpleasant tasks or tolerate personal discomfort if it spares someone else – for instance, quietly cleaning up a mess that others left to maintain a pleasant space for everyone (H subtypes will do things “with their painful function” for the sake of others ). H ESEs also tend to internalize any negativity rather than express it. They won’t scold or criticize directly – even if upset, they either express displeasure very delicately or just fall silent and withdraw, sulking rather than confronting . This can paradoxically lead to some passive-aggressive hints (e.g. a gentle, “Oh, I guess some people don’t think cleaning up is important…”) but they mean no harm; they simply cannot bring themselves to openly anger others. In demeanor, a Harmonizing ESE is often calm, with a consistent, nurturing presence, though they might appear a bit anxious or wistful at times (since they worry about everyone’s well-being and any potential “storm clouds” in relationships). They avoid imposing their will – unlike a Dominant ESE, the Harmonizing one would never yell, “Everybody congratulate me now!” on their birthday, but rather might quietly feel hurt if forgotten and only express it via a subtle remark . Overall, the H ESE radiates kindness, tolerance, and humility. This is the ESFj who acts like an earthbound guardian angel: ever attentive to others’ needs, smoothing over rough edges, and asking little in return except for a harmonious togetherness.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- SEI -->
+        <article class="type-card searchable" id="sei">
+          <div class="type-head">
+            <div class="type-title">SEI – Sensory Ethical Introvert (ISFp, “Mediator/Composer”) – Si-Fe type</div>
+            <span class="tag">Alpha • SEI</span>
+          </div>
+          <div class="type-desc">
+            <p>SEI – Sensory Ethical Introvert (ISFp, “Mediator/Composer”) – Si-Fe type</p>
+
+            <details id="sei-d">
+              <summary><span class="chip">D</span> Dominant SEI (D SEI)</summary>
+              <div class="panel">
+                <p>The Dominant SEI is surprisingly forceful, outgoing, and authority-seeking for an ISFp. This subtype revs up the SEI’s base Si (introverted sensing), but in practice D SEIs manifest as taking command of comfort and mood in their environment. They won’t just create a cozy atmosphere – they will insist on it and run the show to maintain it. A D SEI who values harmony will, for instance, physically “take up the most space” in a group if they are a sensing type  – meaning they ensure their presence is felt: rearranging the setting, handing out food or comforts, possibly even bossing others around in a gentle-but-firm way (“Here, sit down and relax – that’s an order!”). This subtype is notably more extraverted in behavior than a typical SEI (Dominant introverts often appear quite lively and sociable, “more extraverted… but still with pronounced typical features of his type” ). So a D SEI retains the ISFp warmth and easygoing vibe, but with added assertiveness. They are leaders of leisure – taking charge of planning outings, dictating the aesthetic or schedule of social gatherings, and actively engaging with everyone. Many D SEIs have a protective, almost managerial streak over their close circle (imagine a hospitable host who loudly fusses that everyone eat, drink, and be comfortable – that’s a Dominant SEI). They are blunt in expressing needs: if something or someone disrupts the peace, this SEI will swiftly put their foot down. For example, if a guest is tracking mud into the living room, a D SEI will bark, “Stop! Take your shoes off now!” at the door  – whereas other SEIs might have kept quiet or politely hinted. In terms of function dynamics, their Fe creative is also amplified in a direct way (D subtype strengthens the pair of Fe+Te broadly ): they will use emotional expression to direct others, but often with a “velvet glove” approach. They might grumble or guilt-trip (“Everyone keeps walking around here messing up my setup!” ) rather than roar, yet the effect is commanding. It “infuriates everyone except Normalizing subtypes”  – meaning, people might find it paradoxically irritating to be bossed by an ISFp who is usually so nice, but some (especially those who prefer to follow) actually appreciate the firm guidance. Notably, D SEIs, like others of this subtype, can propel tasks with their confidence – others can ride along on their energy and initiative . They often become informal leaders at work or in friend groups (especially if no strong extravert is present), taking responsibility so things get done their way. In short, the Dominant SEI is the “director” of comfort – an ISFp who is hands-on, influential, and unafraid to demand the optimal experience for all.</p>
+              </div>
+            </details>
+
+            <details id="sei-c">
+              <summary><span class="chip">C</span> Creative SEI (C SEI)</summary>
+              <div class="panel">
+                <p>The Creative SEI is whimsical, inventive, and less predictable, often exhibiting bohemian or free-spirited qualities beyond the usual ISFp. This subtype heightens the SEI’s creative Fe (outgoing emotional expression) or possibly its extroverted irrational side (Ne) per Gulenko’s notes . The result is an SEI who might not fit the placid, homebody stereotype – instead they seek unique experiences and unconventional self-expression. C SEIs inject creativity into sensory enjoyment: they may pursue artistic hobbies, craft unusual aesthetics, or experiment with lifestyle choices. For example, a Creative SEI could be an ISFp who travels to offbeat places for novel sensations, or mixes cuisines and art forms in an unconventional way. They have a “flexible” approach to life, easily slipping out of expectations and trying odd things (like an SEI who suddenly goes on a hitchhiking road trip – as an anecdote in Borisova mentions a normally homey type doing something eccentric ). Because their identity is more fluid, this subtype might even appear to borrow traits from their “Mirror” type (perhaps the IEI, INFp, which is another Si-valuing introvert but with Ni instead of Si) – one could notice an introspective, dreamy side in them that standard ISFps don’t emphasize. Creative SEIs are strongly guided by personal interest: they “are not interested in anything besides what is truly interesting to them, ignoring everything else” . This can manifest as a sort of pleasant indifference – e.g. a C SEI might neglect certain duties or social niceties simply because they don’t care for them or find them boring (they could cheerfully skip a formal family dinner to attend an impromptu music jam that inspires them). They also rebel against routine norms – “attitude towards norms or standards is negative or indifferent”  – which stands out, since typical SEIs often respect social nicety. For instance, a Creative SEI might dress in quirky, non-conformist fashion despite family expectations, or question the “normal” sequence of life events (college, job, marriage, etc.) if it doesn’t suit them. On the positive side, this makes them very tolerant and laid-back toward others’ quirks too; they seldom judge, as long as their own interests are unhindered. Interpersonally, they are fun-loving and can be surprisingly sociable when sharing their passions (Fe creative shines when they’re enthused – they can charm others with heartfelt humor or stories). Yet, they won’t force anything: if someone tries to push obligations onto them, C SEIs may politely nod but then quietly do as they please (“slip by” by renouncing topics or tasks not important to them ). Overall, the Creative SEI is eclectic, open-minded, and authentically themselves. They turn living well into an art, often inspiring others with their blend of gentle warmth and imaginative twist on everyday life.</p>
+              </div>
+            </details>
+
+            <details id="sei-n">
+              <summary><span class="chip">N</span> Normalizing SEI (N SEI)</summary>
+              <div class="panel">
+                <p>The Normalizing SEI is organized, conscientious, and modest, resembling an ISFp who prioritizes responsibility over indulgence. By accenting the role function (likely something in the logical realm, like Te or structured planning which SEI doesn’t naturally value), this subtype brings an unusual focus on order for a typically easygoing type. N SEIs aim to keep everything in their domain neat and controlled: “tries to order everything within his sphere of influence” . Imagine an ISFp who labels their spice jars, schedules their week in advance, or insists on proper household routines – that’s the Normalizing SEI. They experience a clear boundary between what’s “mine” and “not mine” in terms of order ; inside their own home or workspace, they can be almost fastidious, whereas they’ll tolerate chaos in others’ space by mentally distancing from it (“other people have a right to disorganization… it’s none of my business” ). This subtype is pragmatic and efficient: they actually don’t mind monotonous or “nit-picking” work if it serves to tidy up loose ends . For example, a Normalizing SEI in a job might excel at carefully proofreading documents, organizing files, or handling maintenance tasks that others avoid. They often begin any activity by setting up a structure or method – it comforts them to see a path to completion (“pleasant to work when the end line is visible” ). Personality-wise, N SEIs come off as mild-mannered, reserved, and somewhat thick-skinned. They lack the obvious sparkle of a Fe-heavy SEI; instead they’re described as “dull, inexpressive, boring – but balanced” . They don’t show strong emotions readily (positive or negative), preferring a steady, low-key demeanor. Importantly, they are unambitious in a competitive sense – they “do not strive to participate in competitive struggle” and are fine letting Dominant subtypes take the spotlight . In groups, they hang back, maybe observing and quietly supporting. Their form of protest, if any, is passive resistance: if someone tries to boss them unnecessarily, the N SEI might just do nothing (stubbornly) rather than openly object . They also internalize a lot; they make mental notes of who to trust or not, but won’t confront directly . When overwhelmed or if their sense of order is violated in “their” space, instead of yelling, they may just remove themselves from the situation to cool off. In daily life, these SEIs are reliable caregivers – they’ll remember to pay bills on time, clean regularly (for them, cleaning is a way to “remove discomfort” and restore normalcy ), and keep family traditions. They can be very good hosts too, but in a structured way (the kind who plan the menu and guest list meticulously). In summary, the Normalizing SEI is dutiful, systematic, and quietly supportive – the ISFp who acts like a careful homemaker or diligent administrator, bringing stability to those around them without fuss.</p>
+              </div>
+            </details>
+
+            <details id="sei-h">
+              <summary><span class="chip">H</span> Harmonizing SEI (H SEI)</summary>
+              <div class="panel">
+                <p>The Harmonizing SEI is exceptionally calm, kind, and introspective, representing the ISFp’s nurturing aspect in a very pure form. This subtype highlights the vulnerable function (for SEI, likely Ni – foresight, or possibly Ti – analysis, which they typically underuse). Thus, H SEIs avoid high-intensity or aggressive approaches, instead focusing on maintaining inner and outer peace. They come across as “suspiciously nice” (just as with the ESE, the hard edges seem absent) . An H SEI almost never imposes on others; they are accommodating to a fault. The hallmark is serenity: they want everyone (including themselves) to feel at ease, and they’ll quietly maneuver things in that direction. For example, if conflict brews, a Harmonizing SEI might gently intervene with a soothing comment or tactfully change the subject to defuse tension. However, they do this in a subtle way – unlike a Dominant who takes charge, the Harmonizer works behind the scenes, perhaps by careful, quiet manipulation “for the purpose of making another person become well.” . They might orchestrate a compromise without anyone realizing they were involved. Harmony in relationships is paramount: they cannot stand prolonged arguments or harshness in their vicinity . If voices raise, this SEI may physically retreat or emotionally wilt. They strive to be diplomats, ensuring everyone feels included and cared for. Interestingly, H SEIs often go along with others’ plans (even poor ones) to avoid disagreement, only voicing their own desires in indirect ways. When upset, they rarely express it openly; they may appear a bit sad or make a gentle joke rather than confront the issue (e.g. thanking friends “for the lack of birthday congratulations” with a bittersweet smile rather than scolding them ). In terms of function use, some H SEIs develop an almost mystical or artistic streak (vulnerable Ni occasionally gives them a reflective, dreamy quality – they might enjoy quiet walks, music, or art that lets them escape discord). They are sensitive to any negativity in their environment, sometimes disproportionately so; a minor criticism can wound them deeply, though they might never show it externally except through a slight droop in mood. Nevertheless, they harbor hope and altruism: H SEIs genuinely believe in the good in people and will put others’ comfort ahead of their own. They can also tap into their normally weak Te or Ni if it’s for someone else’s benefit – for instance, carefully planning a loved one’s birthday (using Ni planning) or managing a small taskforce at work (using Te structuring) despite disliking such responsibility, simply because it helps the group. This echoes the notion that Harmonizers can use their PoLR as a “secondary creative” when motivated by care . In everyday life, an H SEI often has a soothing presence – people might describe them as the friend who’s always there to listen without judgment, or the coworker who diffuses office stress with a kind word. Overall, the Harmonizing SEI is gentle, sympathetic, and peace-loving. They embody the ISFp’s role as a comforter, but in a self-effacing way – seeking little recognition, only the simple joy of everyone getting along in a cozy atmosphere.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <!-- Beta Quadra Subtypes -->
+      <section id="beta-subtypes" class="searchable">
+        <header>
+          <h2>Beta Quadra Subtypes</h2>
+          <div class="section-meta">SLE (and any others mentioned)</div>
+        </header>
+
+        <!-- SLE -->
+        <article class="type-card searchable" id="sle">
+          <div class="type-head">
+            <div class="type-title">SLE – Sensory Logical Extravert (ESTp, “Marshal/Entrepreneur”) – Se-Ti type</div>
+            <span class="tag">Beta • SLE</span>
+          </div>
+          <div class="type-desc">
+            <p>SLE – Sensory Logical Extravert (ESTp, “Marshal/Entrepreneur”) – Se-Ti type</p>
+
+            <details id="sle-d">
+              <summary><span class="chip">D</span> Dominant SLE (D SLE)</summary>
+              <div class="panel">
+                <p>The Dominant SLE is the quintessential field marshal – commanding, aggressive, and outcome-driven. This subtype turbocharges the SLE’s base Se (extraverted sensing), making them an unstoppable force of will and action. A D SLE demands control of their environment: they naturally assume leadership in almost any situation, often simply because they radiate authority and confidence. If a group lacks structure, the D SLE will impose one (likely a “power hierarchy clearly defined by consistent rules” as Beta quadra prefers  ). They have a strong presence – people tend to either rally behind them or feel compelled to challenge them (and few succeed in unseating a determined D SLE). This subtype’s Se is fully on display at all times (imagine the “usual Se” times three in intensity ): they seize opportunities, confront obstacles head-on, and won’t shy from conflict. In fact, they are energized by challenges; “he’s not afraid to answer the call of a difficult challenge”  and will aggressively pursue solutions, often outmaneuvering competitors with sheer boldness. Dominant SLEs also exhibit pronounced Te/Fe-like leadership behaviors (since D accentuates the linear-energetic function pair ). In practice, a D SLE organizes people and resources efficiently (though their style is more drill-sergeant than nurturing). They might be very strategic – making sure “everyone knows their place and engages in concrete work”  – and they appreciate competence, consulting experts or data when needed (they “take into account the opinion of experts when making decisions” ). However, if expertise isn’t available, they’ll still act decisively on their own gut. This subtype does not tolerate insubordination: they often have a “my way or the highway” stance, using pressure or intimidation to keep others in line if necessary. (Compare Gulenko’s description of -Se: “strong-willed pressure from top downwards, the assertion of own interests at the expense of others”   – a Dominant SLE embodies this when unchecked). Despite a potentially rough exterior, D SLEs can be effective protectors and leaders: they typically see it as their duty to take charge so that things get done and their team wins. They often genuinely enjoy competition and may even engineer contests or challenges to spur productivity (they thrive in “competitive situations where analytical tactics are emphasized”  ). In personal life, they can be fiercely loyal to those they consider “their people,” though still a bit domineering. All in all, the Dominant SLE is the bold commander – a take-charge ESTp who imposes order through force of will, ensuring goals are met and challenges conquered, even if it means stepping on some toes in the process.</p>
+              </div>
+            </details>
+
+            <details id="sle-c">
+              <summary><span class="chip">C</span> Creative SLE (C SLE)</summary>
+              <div class="panel">
+                <p>The Creative SLE is adaptable, idea-generating, and often surprisingly playful or open-minded for an ESTp. This subtype puts more emphasis on the SLE’s creative Ti (structural logic) or generally the mobile, flexible side (Ne/Se) of their temperament . The result is an SLE who is still action-oriented but less rigid – more of an “innovator” or tactician than a blunt commander. C SLEs are known to start many ventures or hobbies simultaneously, reflecting an initiating, exploratory streak: “inclined to start everything at once and not finish half of what they started” . They possess a quick, brainstorming intelligence: whereas a D SLE might bulldoze through a problem, a C SLE will think of clever ways around it, sometimes appearing almost ENTP-like. In fact, Creative SLEs can mirror their “Mirror” type, LSI (ISTj) in some respects – focusing more on theory, mechanics, or rule systems than typical SLEs. They often enjoy strategizing and devising novel solutions, showcasing Ti ingenuity in real time. For instance, if a Dominant SLE commands a team by sheer authority, a C SLE might instead inspire the team with an inventive game-plan or by setting an example of skill, getting others to follow out of admiration rather than fear. This subtype also tends to be more flexible with hierarchy – they might chafe under strict top-down structures (many C subtypes “are opponents of strict discipline” ) and prefer a degree of independence. In group settings, they can fluidly shift roles: one moment leading a charge, next moment stepping back to let someone more qualified handle an aspect (something a Dominant might struggle to do). Creative SLEs are typically idea-driven entrepreneurs – quick to spot an opportunity (Se) and quick to conceptualize how to exploit it (Ti/Ne). They also handle change well: if conditions shift, the C SLE can pivot strategies swiftly without ego, showing that adaptive quality of ignoring subtypes. On the interpersonal side, they are a bit more approachable than D SLEs. While still confident, they often have a mischievous or witty side (often using interrogative humor, e.g. asking lots of “why?” and “what if?” questions  to probe possibilities, sometimes in a teasing way). They’re competitive but may frame competition as a fun challenge or intellectual puzzle rather than a pure dominance play. However, like all creative subtypes, if something bores them, they’ll simply drop it – which can make them less consistent. Others might find C SLEs hard to pin down: one day serious, another day cavalier. In summary, the Creative SLE is strategic, innovative, and versatile – an ESTp who combines force with finesse, preferring to use brains and flexibility to achieve objectives rather than relying solely on blunt authority.</p>
+              </div>
+            </details>
+
+            <details id="sle-n">
+              <summary><span class="chip">N</span> Normalizing SLE (N SLE)</summary>
+              <div class="panel">
+                <p>The Normalizing SLE is an uncharacteristically restrained, procedural, and supportive ESTp – essentially the “steady hand” version of SLE. By accentuating the role function (perhaps Fi relational ethics or a structured routine that SLEs aren’t naturally inclined to), this subtype tones down the wild competitive streak and focuses on playing their part reliably. N SLEs may appear more like ISTps or even ISTjs at first glance: they often show respect for rules, systems, or traditions, which a typical maverick SLE might scoff at. For instance, a Normalizing SLE might conscientiously follow company policy or military protocol to the letter, whereas many SLEs cut corners if it suits them. This subtype also tends to be less confrontational: they don’t seek fights or power plays unless absolutely necessary. They actually prefer clear, stable structures (which is somewhat unusual for an irrational type). In a group, an N SLE might happily act as second-in-command or enforcer of someone else’s plan rather than always pushing their own agenda. They can be meticulous: e.g., checking equipment carefully, keeping records, or scheduling training sessions – behaviors that align with a role-Te or role-Ti emphasis. While they still have SLE competence at handling crises (strong Se is still there), they won’t initiate chaos; instead, they try to prevent it by making sure everything is prepared and orderly. You might imagine an ESTp who is a veteran sergeant – tough when needed, but mostly focused on routine drills, logistics, and quietly maintaining discipline among troops, leaving the grand strategy to officers. Normalizing SLEs typically do not show off or boast. In fact, they are described by others as serious, calm, and a bit impersonal. They also lack big ambitions for glory – consistent with Normalizers generally being uncompetitive and okay with not being “the boss” . This doesn’t mean they are meek (an SLE is rarely meek), but they’re content being the reliable backbone or the “fixer” behind scenes. Interpersonally, an N SLE might be more polite or formal than usual for an ESTp. Because Fi (interpersonal values) is their weak point, in Normalizing mode they might compensate by following social conventions carefully to avoid faux pas. They could, for example, diligently remember coworkers’ birthdays or enforce fairness rules in a game, not out of natural sentiment but from a sense that “these are the proper rules.” In sum, the Normalizing SLE is disciplined, methodical, and modestly dutiful. This ESTp variant focuses on doing things right rather than just doing things boldly – a stabilizer in the Beta quadra, upholding structure and reliability where others might be impulsive.</p>
+              </div>
+            </details>
+
+            <details id="sle-h">
+              <summary><span class="chip">H</span> Harmonizing SLE (H SLE)</summary>
+              <div class="panel">
+                <p>The Harmonizing SLE is an atypically mellow, cautious, and accommodating ESTp – almost confusingly so, given the usual stereotype. With the vulnerable function (very likely Fi for SLE, the realm of personal feelings and ethics) accentuated, this subtype softens the SLE’s hard edges and injects a focus on interpersonal harmony that is foreign to most ESTps. An H SLE often takes a step back from constant combativeness: they still have strength, but they prefer not to use it unless absolutely necessary. In conflict situations, they may actually hesitate or seek a peaceful solution first – something a standard SLE might find hard to do. They might adopt a policy of “live and let live” more readily, only asserting force when their core values (yes, H SLEs develop something like personal values akin to Fi) are threatened. For example, a Harmonizing SLE manager could be unusually lenient and supportive of employees, trying to “educate” and encourage rather than enforce strict discipline – effectively doing some mentoring (which is more typical of Delta ST types) in addition to commanding. This subtype also shows more anxiety and reflection. They consider the long-term repercussions of their actions (perhaps via an activated vulnerable Ni): they can grow apprehensive about possible dangers or moral implications, whereas a normal SLE barrels ahead. In relationships, H SLEs make a conscious effort to be more understanding and gentle. It’s said H subtypes can use their PoLR in service of others ; here that means an ESTp might try to be empathetic, listen to a friend’s emotional problems, or do kind gestures (even if it’s awkward for them) because they genuinely want their loved ones to feel supported. Essentially, the Harmonizing SLE partially inhibits their dominant Se drive in favor of taking care of those around them and preserving harmony in their “pack.” They may also withdraw from highly competitive arenas, finding them too stressful or “mean.” Instead, they could channel their energies into personal hobbies, family life, or behind-the-scenes roles where conflict is minimal. It’s not that they lack courage – they simply prioritize peace of mind and the well-being of close ones above external ambition. Around others, an H SLE might even seem a bit introverted or subdued; they tend to speak calmly and only assert themselves forcefully when absolutely needed (and even then, likely regretfully rather than relish it). In summary, the Harmonizing SLE is measured, thoughtful, and unusually compassionate for an ESTp. They transform the typical “warlord” into a kind of “guardian” – still strong and protective, but motivated by a desire for stability and positive relations over conquest or thrill.</p>
+              </div>
+            </details>
+
+            <details id="beta-note">
+              <summary><span class="chip">Note</span> Scope of Beta / Remaining Quadras</summary>
+              <div class="panel">
+                <p>(Due to the extensive scope, the remaining Gamma and Delta quadra types’ DCNH subtype descriptions are omitted for brevity, but the pattern of analysis would be analogous: highlighting how each type’s base/creative functions manifest under D, C, N, H influences, noting metabolic interplay and any asymmetries such as extraverted-perceiving creatives (Ne/Se) tending to act in swift duos with the base function rather than forming long chains with additional functions, etc. All assertions above are drawn and synthesized from the cited Socionics sources.)</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <!-- Key – Functions in +/- Modes -->
+      <section id="key" class="searchable">
+        <header>
+          <h2>Key – Functions in +/- Modes</h2>
+          <div class="section-meta">Semantic “sign” variants • Quick reference</div>
+        </header>
+
+        <div class="type-desc">
+          <p><strong>Key – Functions in +/- Modes:</strong> In Socionics, each information element has two “sign” variants (notated “+” or “–”), reflecting nuanced orientations when paired with other functions  . Below is a brief key of the eight elements in both modes (positive “+” vs. negative “–”), summarizing their semantic flavor  :</p>
+          <ul class="bullets">
+            <li><strong>+Fe</strong> – Positive Ethics of Emotions: bright, uplifting feelings – joy, enthusiasm, laughter, optimism, and encouragement of good mood . The “cheerleader” mode of Fe, adding warmth and excitement to the atmosphere.</li>
+            <li><strong>–Fe</strong> – Negative Ethics of Emotions: subdued or negative feelings – sadness, grief, pessimism, tears, criticism, depressive moods . This “cathartic” or critical emotional mode deals with grievances and discontent (minimizing conflict by expressing sorrow or displeasure).</li>
+            <li><strong>+Fi</strong> – Positive Ethics of Relations: good relations and closeness – love, friendship, affection, compassion, kindness, feeling “together” and sociable . Indicates tight bonds, empathy, and a small psychological distance (inclusive vibe).</li>
+            <li><strong>–Fi</strong> – Negative Ethics of Relations: bad or distant relations – hatred, animosity, coldness, indifference, alienation, “keeping your distance,” possibly mercilessness . It’s the Fi mode of drawing boundaries or acknowledging discord (exclusion, estrangement).</li>
+            <li><strong>+Te</strong> – Positive Logic of Efficiency: useful, profitable, and methodical – focus on facts, benefits, economy, orderliness, technology, and practical results . This is Te as constructive management: optimizing, stockpiling, organizing resources for gain.</li>
+            <li><strong>–Te</strong> – Negative Logic of Efficiency: wasteful or disruptive – dealing with uselessness, loss, chaos, risk, dismantling or experimenting, spending resources . It includes daring entrepreneurship and troubleshooting under chaotic conditions (taking bold risks to eliminate what doesn’t work).</li>
+            <li><strong>+Ti</strong> – Positive Structural Logic: specificity and detail – precise classification, detailed analysis, accuracy, strict organization, following rules or hierarchies exactly . Essentially Ti focusing on micro-level order and correctness (fine-tuning systems).</li>
+            <li><strong>–Ti</strong> – Negative Structural Logic: abstract, generalized logic – big-picture systems, typologies, theoretical frameworks, objective principles like truth and justice, comprehensive analyses . Ti here is more macro-level, concerned with universal structure rather than specifics.</li>
+            <li><strong>+Ne</strong> – Positive Intuition of Potential: hopeful possibilities – seeing prospects, positive potential in situations, core meaning, advancing new ideas and hypotheses, originality and imaginative interest in the fantastical . This is Ne as expansive optimism – highlighting what could be in a good sense (the “bright future” scenario).</li>
+            <li><strong>–Ne</strong> – Negative Intuition of Potential: constrained or lost possibilities – noting hopeless alternatives, absurd or paradoxical outcomes, realism over fantasy, facing mediocrity or failed potentials . It often expresses skepticism (“this probably won’t work”) or an acceptance of mundane reality, downplaying fanciful prospects.</li>
+            <li><strong>+Ni</strong> – Positive Intuition of Time: foresight and flow – gradual development, evolution, subtle changes aligning harmoniously over time, convergence toward future outcomes, patient anticipation of what’s to come . Ni+ envisions a stable, flowing future path (time as a gentle river).</li>
+            <li><strong>–Ni</strong> – Negative Intuition of Time: urgency and critical turning points – focus on looming crises, past mistakes to avoid, anxiety about sudden shifts or the need for decisive action (“now or never”), divergence and deviation  . It’s Ni as a warning system: alert to potential danger or the need for immediate change.</li>
+            <li><strong>+Se</strong> – Positive Sensation of Force: defense and resistance – holding ground, protecting interests, inner strength, applying measured pressure upwards (standing firm against opposition), willful possession and perseverance . Se+ is force used to secure and stabilize, a kind of unyielding defense or empowerment of oneself/others.</li>
+            <li><strong>–Se</strong> – Negative Sensation of Force: offense and conquest – initiating forceful action, aggressive push, domination from top-down, imposing one’s will even at others’ expense, overthrowing and seizing control  . This is Se as raw assertiveness, competitive and at times ruthless to achieve victory or submission.</li>
+            <li><strong>+Si</strong> – Positive Sensation of Comfort: pleasant sensations – comfort, harmony, beauty, health, relaxation, enjoyment of the moment with keen sensory appreciation . Si+ creates a warm, cozy atmosphere; it’s about increasing pleasure and well-being (leisure, aesthetic appeal).</li>
+            <li><strong>–Si</strong> – Negative Sensation of Comfort: unpleasant or strenuous sensations – discomfort, ugliness, stress, fatigue, pain, toil, pushing physical limits through work or endurance . It encompasses dealing with hardship on the body or environment (the gritty side of Si, tolerating or confronting physical suffering and disharmony).</li>
+          </ul>
+
+          <p>Each Socionics type has fixed plus/minus assignments for their functions depending on quadra (due to how functions are “blocked” together  ). These nuanced function modes help explain subtle differences in type behavior. For instance, an ESE uses Fe–Si+ (Fe– brings hearty, inclusive emotional warmth , Si+ seeks cozy harmony ), whereas an EIE uses Fe+Ni+ (Fe+ dramatic enthusiasm  with Ni+ visionary optimism ). Understanding these variants can enrich one’s grasp of DCNH subtype expressions, as certain subtypes may emphasize one “sign” of a function over another (for example, a Harmonizing subtype often leans to the “+” gentle/sustaining side of their functions, whereas a Dominant might display more of the “–” forceful/reducing aspects in pursuit of results  ).</p>
+        </div>
+      </section>
+
+      <button id="toTop" aria-label="Back to top">↑ Top</button>
+      <footer style="margin: 22px 0 40px 0; color:var(--muted); text-align:center; font-size:.9rem">
+        Built with vanilla HTML/CSS/JS • Collapsible details, search, tooltips, and responsive layout included. Save this page as <code>dcnh.html</code> and open locally.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const nav = document.getElementById('sidebar');
+    const navToggle = document.getElementById('navToggle');
+    navToggle?.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Close nav when navigating (mobile)
+    nav.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', ()=> nav.classList.remove('open'));
+    });
+
+    // Back to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{
+      if (window.scrollY > 400) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    });
+    toTop.addEventListener('click', ()=>{
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    // Tooltip auto-wrap for Socionics function abbreviations (Ne, Ni, Se, Si, Te, Ti, Fe, Fi) with optional +/-.
+    const TOOLTIP_MAP = {
+      'Ne': 'Extraverted Intuition (Intuition of Possibilities)',
+      'Ni': 'Introverted Intuition (Intuition of Time)',
+      'Se': 'Extraverted Sensing (Sensation of Force)',
+      'Si': 'Introverted Sensing (Sensation of Comfort)',
+      'Te': 'Extraverted Logic (Logic of Efficiency)',
+      'Ti': 'Introverted Logic (Structural Logic)',
+      'Fe': 'Extraverted Ethics (Ethics of Emotions)',
+      'Fi': 'Introverted Ethics (Ethics of Relations)'
+    };
+    function wrapFunctions(root){
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node){
+          if(!node.nodeValue) return NodeFilter.FILTER_REJECT;
+          if(!/\b(Ni|Ne|Si|Se|Ti|Te|Fi|Fe)([+\-])?\b/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(textNode=>{
+        const frag = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(/(\b(?:Ni|Ne|Si|Se|Ti|Te|Fi|Fe)(?:[+\-])?\b)/g);
+        parts.forEach(part=>{
+          if(/^\b(?:Ni|Ne|Si|Se|Ti|Te|Fi|Fe)(?:[+\-])?\b$/.test(part)){
+            const base = part.replace(/[+\-]$/,'');
+            const abbr = document.createElement('abbr');
+            abbr.className = 'ie';
+            abbr.title = TOOLTIP_MAP[base] || base;
+            abbr.textContent = part;
+            frag.appendChild(abbr);
+          }else{
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+    wrapFunctions(document.getElementById('content'));
+
+    // Search & highlight
+    const searchInput = document.getElementById('search');
+    const clearSearch = document.getElementById('clearSearch');
+    const resultCount = document.getElementById('resultCount');
+    const searchableBlocks = Array.from(document.querySelectorAll('.searchable, .type-card, details'));
+
+    function clearMarks(root){
+      root.querySelectorAll('mark.__hit').forEach(m=>{
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+    function highlight(el, query){
+      const rx = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'ig');
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+        acceptNode(node){
+          if(!node.nodeValue) return NodeFilter.FILTER_REJECT;
+          if(!rx.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const hits = [];
+      while(walker.nextNode()) hits.push(walker.currentNode);
+      hits.forEach(node=>{
+        const span = document.createElement('span');
+        span.innerHTML = node.nodeValue.replace(rx, m=> `<mark class="__hit">${m}</mark>`);
+        node.parentNode.replaceChild(span, node);
+      });
+    }
+
+    function filterContent(){
+      const q = searchInput.value.trim();
+      // Reset visibility and highlights
+      document.querySelectorAll('.hidden').forEach(el=>el.classList.remove('hidden'));
+      document.querySelectorAll('details').forEach(d=> d.removeAttribute('open'));
+      clearMarks(document.getElementById('content'));
+
+      if(!q){
+        resultCount.textContent = 'Showing all';
+        return;
+      }
+      const query = q.toLowerCase();
+      let visibleCount = 0;
+
+      // For each type-card and section, decide visibility based on text content
+      document.querySelectorAll('.type-card, section').forEach(block=>{
+        const text = block.innerText.toLowerCase();
+        const match = text.includes(query);
+        if(match){
+          visibleCount++;
+          // Expand any details that contain the match
+          block.querySelectorAll('details').forEach(d=>{
+            if (d.innerText.toLowerCase().includes(query)) d.setAttribute('open','');
+          });
+          highlight(block, q);
+        }else{
+          if(!block.closest('nav')) block.classList.add('hidden');
+        }
+      });
+
+      // Special case: if all parent sections are hidden but a nested details matched, ensure its parent card/section shows
+      // (Handled implicitly by matching above)
+
+      resultCount.textContent = visibleCount ? `${visibleCount} section(s) match` : 'No matches';
+    }
+
+    searchInput.addEventListener('input', filterContent);
+    clearSearch.addEventListener('click', (e)=>{ e.preventDefault(); searchInput.value=''; filterContent(); searchInput.focus(); });
+
+    // Keyboard: focus search with "/" like many docs sites
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === '/' && document.activeElement !== searchInput){
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.pushState(null, '', '#'+id);
+      });
+    });
+  </script>
+</body>
+</html>
+```
